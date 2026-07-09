@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MicroCalc 2026 : plafonds micro-entreprise, franchise TVA et TJM (seuils officiels)</title>
+<meta name="description" content="3 calculateurs gratuits pour micro-entrepreneurs : plafond de chiffre d'affaires 2026 (203 100 € / 83 600 €), franchise en base de TVA (85 000 / 93 500 € et 37 500 / 41 250 €), TJM indicatif avec taux de cotisations reels. Seuils verifies sur Legifrance et service-public.fr.">
+<meta name="robots" content="index, follow">
+<style>
+:root {
+  --bg: #f7f8fa;
+  --card: #ffffff;
+  --text: #1a1d21;
+  --muted: #5c6470;
+  --border: #e2e6eb;
+  --accent: #1d4ed8;
+  --accent-soft: #eff4ff;
+  --ok: #15803d;
+  --ok-soft: #f0fdf4;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --bad: #b91c1c;
+  --bad-soft: #fef2f2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --card: #1d2026;
+    --text: #e8eaed;
+    --muted: #9aa3af;
+    --border: #32363e;
+    --accent: #7ba3f7;
+    --accent-soft: #1c2739;
+    --ok: #4ade80;
+    --ok-soft: #14251a;
+    --warn: #fbbf24;
+    --warn-soft: #2a2214;
+    --bad: #f87171;
+    --bad-soft: #2b1717;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+header.site { max-width: 860px; margin: 0 auto; padding: 40px 16px 8px; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin-bottom: 10px; }
+.intro { color: var(--muted); max-width: 640px; }
+.badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 0.8rem;
+  margin: 14px 0 0;
+}
+section.calc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 28px;
+}
+section.calc h2 { font-size: 1.25rem; margin-bottom: 4px; }
+.subtitle { color: var(--muted); font-size: 0.92rem; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 6px; }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
+input[type="number"], select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1rem;
+}
+input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; margin-top: 10px; }
+.check input { width: 16px; height: 16px; }
+.check label { margin: 0; font-weight: 500; }
+.result {
+  margin-top: 18px;
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+.result.ok   { background: var(--ok-soft);   border-color: var(--ok); }
+.result.warn { background: var(--warn-soft); border-color: var(--warn); }
+.result.bad  { background: var(--bad-soft);  border-color: var(--bad); }
+.verdict { font-weight: 700; margin-bottom: 6px; }
+.result.ok .verdict   { color: var(--ok); }
+.result.warn .verdict { color: var(--warn); }
+.result.bad .verdict  { color: var(--bad); }
+.detail { font-size: 0.92rem; }
+.detail li { margin-left: 18px; margin-top: 3px; }
+.bar { height: 8px; border-radius: 4px; background: var(--border); margin: 10px 0 4px; overflow: hidden; }
+.bar > div { height: 100%; border-radius: 4px; background: var(--accent); transition: width .2s; }
+.bar > div.full { background: var(--bad); }
+.note { font-size: 0.82rem; color: var(--muted); margin-top: 12px; }
+.src { font-size: 0.8rem; color: var(--muted); margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.src a { color: var(--accent); }
+table.rates { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
+table.rates th, table.rates td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+table.rates th { color: var(--muted); font-weight: 600; }
+section.sources { margin-top: 36px; font-size: 0.9rem; }
+section.sources h2 { font-size: 1.15rem; margin-bottom: 10px; }
+section.sources li { margin: 6px 0 6px 20px; }
+section.sources a { color: var(--accent); }
+footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.82rem; color: var(--muted); }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <h1>MicroCalc 2026 : calculateurs micro-entrepreneur (plafonds, TVA, TJM)</h1>
+  <p class="intro">3 calculateurs gratuits, sans compte et sans serveur, pour micro-entrepreneurs en France.
+  Tous les seuils et taux sont ceux en vigueur en 2026, verifies sur Legifrance et service-public.fr
+  (sources detaillees en bas de page). Aucune donnee ne quitte votre navigateur.</p>
+  <span class="badge">Seuils 2026 verifies sources officielles : juillet 2026</span>
+</header>
+
+<main>
+
+<!-- ============ CALCULATEUR 1 : PLAFOND CA MICRO ============ -->
+<section class="calc" id="plafond">
+  <h2>1. Plafond de chiffre d'affaires micro-entreprise 2026</h2>
+  <p class="subtitle">Seuils 2026-2028 issus de la revalorisation triennale (arrete du 27 janvier 2026) :
+  203 100 &euro; pour la vente et l'hebergement, 83 600 &euro; pour les services et les professions liberales.</p>
+
+  <div class="grid">
+    <div>
+      <label for="p-type">Nature de l'activite</label>
+      <select id="p-type">
+        <option value="vente">Vente de marchandises, hebergement (BIC)</option>
+        <option value="services">Prestations de services (BIC)</option>
+        <option value="bnc">Profession liberale (BNC)</option>
+        <option value="mixte">Activite mixte (vente + services)</option>
+      </select>
+    </div>
+    <div>
+      <label for="p-ca">Chiffre d'affaires annuel (&euro; HT)</label>
+      <input type="number" id="p-ca" min="0" step="100" placeholder="ex : 60000">
+    </div>
+    <div id="p-ca-services-wrap" class="hidden">
+      <label for="p-ca-services">dont CA services (&euro; HT)</label>
+      <input type="number" id="p-ca-services" min="0" step="100" placeholder="ex : 20000">
+    </div>
+  </div>
+
+  <div class="result" id="p-result" aria-live="polite">
+    <p class="verdict">Saisissez votre chiffre d'affaires.</p>
+    <div class="bar"><div style="width:0%"></div></div>
+    <div class="detail"></div>
+  </div>
+
+  <p class="note">Regle de sortie : le regime micro n'est perdu qu'apres 2 annees civiles consecutives
+  de depassement, avec bascule au regime reel le 1er janvier suivant la 2e annee de depassement.
+  Un depassement isole une seule annee ne fait pas sortir du regime.
+  Cas particulier non couvert ici : location de meubles de tourisme non classes (seuil specifique de 15 000 &euro;, art. 50-0 du CGI).</p>
+
+  <p class="src">Sources : <a href="https://entreprendre.service-public.gouv.fr/actualites/A18813" rel="noopener">service-public.fr A18813</a> (publie le 26/02/2026) ;
+  <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006199553" rel="noopener">art. 50-0 du CGI, Legifrance</a> (version en vigueur, consultee le 09/07/2026) ;
+  regle de depassement : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32353" rel="noopener">service-public.fr F32353</a> (verifie le 21/02/2026).</p>
+</section>
+
+<!-- ============ CALCULATEUR 2 : FRANCHISE TVA ============ -->
+<section class="calc" id="tva">
+  <h2>2. Franchise en base de TVA 2026</h2>
+  <p class="subtitle">Seuils 2026 (art. 293 B du CGI) : 85 000 &euro; (seuil normal) et 93 500 &euro; (seuil majore)
+  pour les ventes de biens et l'hebergement ; 37 500 &euro; et 41 250 &euro; pour les prestations de services.
+  La reforme du seuil unique a 25 000 &euro; a ete definitivement abandonnee (loi du 3 novembre 2025).</p>
+
+  <div class="grid">
+    <div>
+      <label for="t-type">Nature de l'activite</label>
+      <select id="t-type">
+        <option value="biens">Ventes de biens, hebergement</option>
+        <option value="services">Prestations de services</option>
+      </select>
+    </div>
+    <div>
+      <label for="t-ca-n1">CA 2025 (annee precedente, &euro; HT)</label>
+      <input type="number" id="t-ca-n1" min="0" step="100" placeholder="ex : 30000">
+    </div>
+    <div>
+      <label for="t-ca-n">CA 2026 (annee en cours, &euro; HT)</label>
+      <input type="number" id="t-ca-n" min="0" step="100" placeholder="ex : 35000">
+    </div>
+  </div>
+
+  <div class="result" id="t-result" aria-live="polite">
+    <p class="verdict">Saisissez vos chiffres d'affaires.</p>
+    <div class="detail"></div>
+  </div>
+
+  <p class="note">Rappels : en franchise, chaque facture porte la mention "TVA non applicable, art. 293 B du CGI"
+  et aucune TVA n'est deductible sur les achats. Regimes speciaux non couverts ici : avocats, auteurs,
+  artistes-interpretes (seuils specifiques de l'art. 293 B). Ce calculateur applique les regles France
+  metropolitaine hors Guadeloupe, Martinique et La Reunion.</p>
+
+  <p class="src">Sources : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F21746" rel="noopener">service-public.fr F21746</a> (mis a jour le 01/01/2026) ;
+  <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006162567/" rel="noopener">art. 293 B du CGI, Legifrance</a> (version issue des lois 2025-127 du 14/02/2025 et 2025-1044 du 03/11/2025, consultee le 09/07/2026).</p>
+</section>
+
+<!-- ============ CALCULATEUR 3 : TJM ============ -->
+<section class="calc" id="tjm">
+  <h2>3. TJM indicatif : taux journalier moyen en micro-entreprise</h2>
+  <p class="subtitle">Calcule votre TJM a partir d'un chiffre d'affaires annuel cible et de vos jours factures,
+  puis estime ce qu'il reste apres cotisations sociales (taux micro-social 2026) et contribution
+  a la formation professionnelle (CFP).</p>
+
+  <div class="grid">
+    <div>
+      <label for="j-profil">Profil d'activite</label>
+      <select id="j-profil">
+        <option value="bnc">Liberale BNC hors Cipav (25,6 % + CFP 0,2 %)</option>
+        <option value="bnc_cipav">Liberale BNC Cipav (23,2 % + CFP 0,2 %)</option>
+        <option value="sce_com">Services commerciaux BIC (21,2 % + CFP 0,1 %)</option>
+        <option value="sce_art">Services artisanaux BIC (21,2 % + CFP 0,3 %)</option>
+        <option value="vente">Vente de marchandises BIC (12,3 % + CFP 0,1 %)</option>
+      </select>
+    </div>
+    <div>
+      <label for="j-ca">CA annuel cible (&euro; HT)</label>
+      <input type="number" id="j-ca" min="0" step="500" placeholder="ex : 60000">
+    </div>
+    <div>
+      <label for="j-jours">Jours factures par an</label>
+      <input type="number" id="j-jours" min="1" max="365" step="1" placeholder="ex : 200">
+    </div>
+  </div>
+  <div class="check">
+    <input type="checkbox" id="j-vl">
+    <label for="j-vl">Versement liberatoire de l'impot sur le revenu (option, sous condition de revenu)</label>
+  </div>
+
+  <div class="result" id="j-result" aria-live="polite">
+    <p class="verdict">Saisissez un CA cible et un nombre de jours.</p>
+    <div class="detail"></div>
+  </div>
+
+  <p class="note">Estimation indicative. Non inclus : impot sur le revenu au bareme (si pas de versement
+  liberatoire), taxes pour frais de chambres consulaires (CCI, CMA), cotisation fonciere des entreprises (CFE),
+  exoneration ACRE de debut d'activite, retraite complementaire facultative, mutuelle et prevoyance.
+  Le "net avant impot" affiche est le CA moins cotisations sociales et CFP, pas un salaire net.</p>
+
+  <p class="src">Sources : taux de cotisations : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="noopener">service-public.fr F36232</a> (mis a jour le 01/01/2026),
+  taux BNC 2026 fixe a 25,6 % par le decret n&deg; 2025-943 du 08/09/2025 ;
+  CFP : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23459" rel="noopener">service-public.fr F23459</a> (consulte le 09/07/2026).</p>
+</section>
+
+<!-- ============ SOURCES ============ -->
+<section class="sources" id="sources">
+  <h2>Sources officielles de chaque seuil</h2>
+  <ul>
+    <li><strong>Plafonds micro 2026-2028 (203 100 &euro; / 83 600 &euro;)</strong> : arrete du 27 janvier 2026 constatant divers tarifs et seuils ;
+      <a href="https://entreprendre.service-public.gouv.fr/actualites/A18813" rel="noopener">service-public.fr A18813</a> (26/02/2026) ;
+      <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006199553" rel="noopener">art. 50-0 du CGI</a>.</li>
+    <li><strong>Franchise TVA (85 000 / 93 500 &euro; et 37 500 / 41 250 &euro;)</strong> :
+      <a href="https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006162567/" rel="noopener">art. 293 B du CGI</a>,
+      version issue des lois n&deg; 2025-127 (14/02/2025) et n&deg; 2025-1044 (03/11/2025) ;
+      <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F21746" rel="noopener">service-public.fr F21746</a> (01/01/2026).</li>
+    <li><strong>Regles de depassement micro (2 ans consecutifs)</strong> :
+      <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F32353" rel="noopener">service-public.fr F32353</a> (21/02/2026).</li>
+    <li><strong>Taux micro-social 2026 (12,3 / 21,2 / 25,6 / 23,2 %)</strong> :
+      <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="noopener">service-public.fr F36232</a> (01/01/2026) ;
+      decret n&deg; 2025-943 du 8 septembre 2025 (taux BNC).</li>
+    <li><strong>CFP (0,1 / 0,3 / 0,2 %)</strong> :
+      <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23459" rel="noopener">service-public.fr F23459</a> (consulte le 09/07/2026).</li>
+  </ul>
+  <p class="note">A partir du 1er septembre 2026, l'article 293 B du CGI est abroge et recodifie
+  (ordonnance n&deg; 2025-1247) : les seuils restent ceux affiches ici, mais la reference legale changera.
+  Voir la procedure de mise a jour dans le README du projet.</p>
+</section>
+
+<footer>
+  <p>MicroCalc 2026. Outil indicatif : ne remplace ni un expert-comptable ni l'administration fiscale.
+  Calculs executes localement dans votre navigateur, aucune donnee transmise.
+  Seuils verifies le 09/07/2026. Signalement d'erreur : ouvrez une issue sur le depot GitHub du projet.</p>
+</footer>
+
+</main>
+
+<script>
+"use strict";
+/* ===== Constantes verifiees (sources : voir section #sources) ===== */
+var SEUILS_MICRO = {
+  vente:    203100,
+  services: 83600,
+  bnc:      83600,
+  mixteGlobal:   203100,
+  mixteServices: 83600
+};
+var SEUILS_TVA = {
+  biens:    { normal: 85000, majore: 93500 },
+  services: { normal: 37500, majore: 41250 }
+};
+/* cotis : taux micro-social ; vl : supplement versement liberatoire IR ; cfp : formation professionnelle */
+var PROFILS_TJM = {
+  vente:     { label: "Vente de marchandises (BIC)",      cotis: 12.3, vl: 1.0, cfp: 0.1, plafond: 203100, tva: "biens" },
+  sce_com:   { label: "Services commerciaux (BIC)",       cotis: 21.2, vl: 1.7, cfp: 0.1, plafond: 83600,  tva: "services" },
+  sce_art:   { label: "Services artisanaux (BIC)",        cotis: 21.2, vl: 1.7, cfp: 0.3, plafond: 83600,  tva: "services" },
+  bnc:       { label: "Liberale BNC hors Cipav",          cotis: 25.6, vl: 2.2, cfp: 0.2, plafond: 83600,  tva: "services" },
+  bnc_cipav: { label: "Liberale BNC Cipav",               cotis: 23.2, vl: 2.2, cfp: 0.2, plafond: 83600,  tva: "services" }
+};
+
+/* ===== Fonctions de calcul pures (testables hors DOM) ===== */
+function calcPlafond(type, ca, caServices) {
+  if (!(ca >= 0)) return null;
+  if (type === "mixte") {
+    var caSce = caServices >= 0 ? caServices : 0;
+    if (caSce > ca) return { erreur: "Le CA services ne peut pas depasser le CA total." };
+    var depGlobal = ca > SEUILS_MICRO.mixteGlobal;
+    var depSce = caSce > SEUILS_MICRO.mixteServices;
+    return {
+      type: type, ca: ca, caServices: caSce,
+      seuil: SEUILS_MICRO.mixteGlobal,
+      seuilServices: SEUILS_MICRO.mixteServices,
+      resteGlobal: SEUILS_MICRO.mixteGlobal - ca,
+      resteServices: SEUILS_MICRO.mixteServices - caSce,
+      depasse: depGlobal || depSce,
+      pct: Math.min(100, ca / SEUILS_MICRO.mixteGlobal * 100)
+    };
+  }
+  var seuil = SEUILS_MICRO[type];
+  return {
+    type: type, ca: ca, seuil: seuil,
+    reste: seuil - ca,
+    depasse: ca > seuil,
+    pct: Math.min(100, ca / seuil * 100)
+  };
+}
+
+/* Verdicts : "franchise" | "tva_immediate" (seuil majore franchi en cours d'annee)
+   | "tva_debut_annee" (seuil normal franchi l'annee precedente) | "tva_an_prochain" */
+function calcTVA(type, caN1, caN) {
+  if (!(caN1 >= 0) || !(caN >= 0)) return null;
+  var s = SEUILS_TVA[type];
+  if (caN1 > s.normal) {
+    return { verdict: "tva_debut_annee", seuils: s, caN1: caN1, caN: caN };
+  }
+  if (caN > s.majore) {
+    return { verdict: "tva_immediate", seuils: s, caN1: caN1, caN: caN };
+  }
+  if (caN > s.normal) {
+    return { verdict: "tva_an_prochain", seuils: s, caN1: caN1, caN: caN, margeMajore: s.majore - caN };
+  }
+  return { verdict: "franchise", seuils: s, caN1: caN1, caN: caN, margeNormal: s.normal - caN, margeMajore: s.majore - caN };
+}
+
+function calcTJM(profilKey, ca, jours, avecVL) {
+  if (!(ca > 0) || !(jours > 0)) return null;
+  var p = PROFILS_TJM[profilKey];
+  var taux = p.cotis + p.cfp + (avecVL ? p.vl : 0);
+  var charges = ca * taux / 100;
+  var net = ca - charges;
+  return {
+    profil: p, ca: ca, jours: jours, avecVL: !!avecVL,
+    tjm: ca / jours,
+    taux: taux,
+    charges: charges,
+    net: net,
+    netJour: net / jours,
+    depassePlafond: ca > p.plafond,
+    depasseTVA: ca > SEUILS_TVA[p.tva].normal
+  };
+}
+
+/* ===== Formatage et DOM ===== */
+var fmtEur = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
+var fmtEur2 = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+var fmtPct = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
+
+function num(id) {
+  var v = document.getElementById(id).value;
+  return v === "" ? NaN : parseFloat(v);
+}
+function setResult(id, cls, verdict, detailHtml, pct) {
+  var box = document.getElementById(id);
+  box.className = "result" + (cls ? " " + cls : "");
+  box.querySelector(".verdict").textContent = verdict;
+  box.querySelector(".detail").innerHTML = detailHtml || "";
+  var bar = box.querySelector(".bar > div");
+  if (bar && pct !== undefined) {
+    bar.style.width = pct + "%";
+    bar.className = pct >= 100 ? "full" : "";
+  }
+}
+
+function renderPlafond() {
+  var type = document.getElementById("p-type").value;
+  document.getElementById("p-ca-services-wrap").className = (type === "mixte") ? "" : "hidden";
+  var r = calcPlafond(type, num("p-ca"), num("p-ca-services"));
+  if (!r) { setResult("p-result", "", "Saisissez votre chiffre d'affaires.", "", 0); return; }
+  if (r.erreur) { setResult("p-result", "bad", r.erreur, "", 0); return; }
+  if (type === "mixte") {
+    if (r.depasse) {
+      setResult("p-result", "bad", "Seuil micro depasse pour 2026.",
+        "<ul><li>CA global : " + fmtEur.format(r.ca) + " / plafond " + fmtEur.format(r.seuil) + "</li>" +
+        "<li>dont services : " + fmtEur.format(r.caServices) + " / plafond " + fmtEur.format(r.seuilServices) + "</li>" +
+        "<li>Consequence : sortie du regime micro seulement apres 2 annees consecutives de depassement (au 1er janvier suivant).</li></ul>", r.pct);
+    } else {
+      setResult("p-result", "ok", "Dans les plafonds micro 2026.",
+        "<ul><li>Marge restante globale : " + fmtEur.format(r.resteGlobal) + " (plafond " + fmtEur.format(r.seuil) + ")</li>" +
+        "<li>Marge restante services : " + fmtEur.format(r.resteServices) + " (plafond " + fmtEur.format(r.seuilServices) + ")</li></ul>", r.pct);
+    }
+    return;
+  }
+  if (r.depasse) {
+    setResult("p-result", "bad", "Seuil micro depasse de " + fmtEur.format(-r.reste) + ".",
+      "<ul><li>CA : " + fmtEur.format(r.ca) + " / plafond 2026 : " + fmtEur.format(r.seuil) + "</li>" +
+      "<li>1er depassement : le regime micro est conserve cette annee. 2e annee consecutive de depassement : bascule au regime reel le 1er janvier suivant.</li></ul>", r.pct);
+  } else {
+    setResult("p-result", "ok", "Dans le plafond micro 2026 : " + fmtPct.format(r.pct) + " % utilise.",
+      "<ul><li>Marge restante : " + fmtEur.format(r.reste) + " (plafond " + fmtEur.format(r.seuil) + ")</li></ul>", r.pct);
+  }
+}
+
+function renderTVA() {
+  var r = calcTVA(document.getElementById("t-type").value, num("t-ca-n1"), num("t-ca-n"));
+  if (!r) { setResult("t-result", "", "Saisissez vos chiffres d'affaires.", ""); return; }
+  var s = r.seuils;
+  var seuilsTxt = "<li>Seuils 2026 : normal " + fmtEur.format(s.normal) + ", majore " + fmtEur.format(s.majore) + "</li>";
+  if (r.verdict === "tva_debut_annee") {
+    setResult("t-result", "bad", "Pas de franchise en 2026 : TVA due depuis le 1er janvier 2026.",
+      "<ul>" + seuilsTxt + "<li>Motif : CA 2025 (" + fmtEur.format(r.caN1) + ") superieur au seuil normal de " + fmtEur.format(s.normal) + ".</li></ul>");
+  } else if (r.verdict === "tva_immediate") {
+    setResult("t-result", "bad", "Franchise perdue en cours d'annee : TVA due des le 1er jour du depassement.",
+      "<ul>" + seuilsTxt + "<li>Motif : CA 2026 (" + fmtEur.format(r.caN) + ") superieur au seuil majore de " + fmtEur.format(s.majore) + ".</li>" +
+      "<li>La TVA s'applique a compter de l'operation qui fait franchir le seuil majore.</li></ul>");
+  } else if (r.verdict === "tva_an_prochain") {
+    setResult("t-result", "warn", "Franchise maintenue en 2026, TVA a compter du 1er janvier 2027.",
+      "<ul>" + seuilsTxt + "<li>CA 2026 (" + fmtEur.format(r.caN) + ") entre seuil normal et seuil majore : la franchise tient jusqu'a " + fmtEur.format(s.majore) + " (marge : " + fmtEur.format(r.margeMajore) + ").</li>" +
+      "<li>Si l'annee 2026 se termine au-dessus de " + fmtEur.format(s.normal) + ", TVA due a partir du 01/01/2027.</li></ul>");
+  } else {
+    setResult("t-result", "ok", "Franchise en base de TVA applicable.",
+      "<ul>" + seuilsTxt + "<li>Marge avant seuil normal : " + fmtEur.format(r.margeNormal) + "</li>" +
+      "<li>Facturation sans TVA avec la mention : TVA non applicable, art. 293 B du CGI.</li></ul>");
+  }
+}
+
+function renderTJM() {
+  var r = calcTJM(document.getElementById("j-profil").value, num("j-ca"), num("j-jours"), document.getElementById("j-vl").checked);
+  if (!r) { setResult("j-result", "", "Saisissez un CA cible et un nombre de jours.", ""); return; }
+  var alerts = "";
+  if (r.depassePlafond) {
+    alerts += "<li><strong>Attention :</strong> ce CA depasse le plafond micro 2026 de " + fmtEur.format(r.profil.plafond) + " pour ce profil.</li>";
+  } else if (r.depasseTVA) {
+    alerts += "<li>Ce CA depasse le seuil de franchise de TVA (" + fmtEur.format(SEUILS_TVA[r.profil.tva].normal) + ") : facturation avec TVA probable (voir calculateur 2).</li>";
+  }
+  setResult("j-result", r.depassePlafond ? "warn" : "ok",
+    "TJM a facturer : " + fmtEur2.format(r.tjm) + " HT / jour",
+    "<ul>" +
+    "<li>Taux applique : " + fmtPct.format(r.taux) + " % (cotisations " + fmtPct.format(r.profil.cotis) + " % + CFP " + fmtPct.format(r.profil.cfp) + " %" + (r.avecVL ? " + versement liberatoire " + fmtPct.format(r.profil.vl) + " %" : "") + ")</li>" +
+    "<li>Cotisations et contributions estimees : " + fmtEur.format(r.charges) + " / an</li>" +
+    "<li>Net " + (r.avecVL ? "apres cotisations et impot (VL)" : "avant impot sur le revenu") + " : " + fmtEur.format(r.net) + " / an, soit " + fmtEur2.format(r.netJour) + " / jour</li>" +
+    alerts + "</ul>");
+}
+
+["p-type", "p-ca", "p-ca-services"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", renderPlafond);
+});
+["t-type", "t-ca-n1", "t-ca-n"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", renderTVA);
+});
+["j-profil", "j-ca", "j-jours", "j-vl"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", renderTJM);
+});
+</script>
+</body>
+</html>
