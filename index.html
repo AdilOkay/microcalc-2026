@@ -109,6 +109,29 @@ input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: 1p
 table.rates { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 8px; }
 table.rates th, table.rates td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }
 table.rates th { color: var(--muted); font-weight: 600; }
+section.cta {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  padding: 24px;
+  margin-top: 28px;
+}
+section.cta h2 { font-size: 1.2rem; margin-bottom: 6px; }
+section.cta p { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
+section.cta ul { margin: 0 0 16px 20px; font-size: 0.9rem; }
+section.cta li { margin: 4px 0; }
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px 22px;
+  border-radius: 8px;
+}
+.cta-btn:hover { filter: brightness(1.08); }
+.cta-price { display: inline-block; margin-left: 12px; font-size: 0.85rem; color: var(--muted); }
 section.sources { margin-top: 36px; font-size: 0.9rem; }
 section.sources h2 { font-size: 1.15rem; margin-bottom: 10px; }
 section.sources li { margin: 6px 0 6px 20px; }
@@ -255,6 +278,21 @@ footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border
   <p class="src">Sources : taux de cotisations : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F36232" rel="noopener">service-public.fr F36232</a> (mis a jour le 01/01/2026),
   taux BNC 2026 fixe a 25,6 % par le decret n&deg; 2025-943 du 08/09/2025 ;
   CFP : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F23459" rel="noopener">service-public.fr F23459</a> (consulte le 09/07/2026).</p>
+</section>
+
+<!-- ============ CTA PRODUIT ============ -->
+<section class="cta" id="kit">
+  <h2>Aller plus loin : le Kit Compta Micro 2026</h2>
+  <p>Ces calculateurs repondent a une question ponctuelle. Pour suivre votre activite toute l'annee,
+  un classeur Excel / LibreOffice pret a l'emploi, avec les memes seuils 2026 verifies.</p>
+  <ul>
+    <li><strong>Registre des recettes</strong> obligatoire (art. L.123-28), mois calcule automatiquement</li>
+    <li><strong>Suivi URSSAF</strong> : 4 trimestres, cotisations et CFP calcules selon votre profil, statut de paiement</li>
+    <li><strong>Tableau de bord</strong> : CA vs plafond, statut franchise TVA, revenu net estime, TJM</li>
+    <li>Choix du profil par menu deroulant, toutes les constantes 2026 se mettent a jour partout</li>
+  </ul>
+  <a class="cta-btn" href="https://1557890675892.gumroad.com/l/twvntp" rel="noopener" target="_blank">Telecharger le Kit Compta Micro 2026</a>
+  <span class="cta-price">Classeur xlsx, compatible Excel et LibreOffice</span>
 </section>
 
 <!-- ============ SOURCES ============ -->
